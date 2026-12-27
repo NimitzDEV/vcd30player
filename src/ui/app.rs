@@ -33,51 +33,6 @@ pub struct VcdPlayerApp {
     pub osd: crate::ui::osd::OsdManager,
 }
 
-fn setup_custom_fonts(ctx: &egui::Context) {
-    let mut fonts = egui::FontDefinitions::default();
-
-    // Candidate CJK font paths on Windows, Linux, and macOS
-    let candidate_font_paths = [
-        // Windows (Microsoft YaHei, SimSun, SimHei)
-        r"C:\Windows\Fonts\msyh.ttc",
-        r"C:\Windows\Fonts\msyh.ttf",
-        r"C:\Windows\Fonts\simsun.ttc",
-        r"C:\Windows\Fonts\simhei.ttf",
-        // Linux
-        "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
-        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-        // macOS
-        "/System/Library/Fonts/PingFang.ttc",
-        "/Library/Fonts/Songti.ttc",
-    ];
-
-    for path in candidate_font_paths {
-        if let Ok(bytes) = std::fs::read(path) {
-            fonts.font_data.insert(
-                "cjk_font".to_owned(),
-                std::sync::Arc::new(egui::FontData::from_owned(bytes)),
-            );
-
-            // Add CJK font at highest priority for Proportional font family
-            fonts
-                .families
-                .entry(egui::FontFamily::Proportional)
-                .or_default()
-                .insert(0, "cjk_font".to_owned());
-
-            fonts
-                .families
-                .entry(egui::FontFamily::Monospace)
-                .or_default()
-                .push("cjk_font".to_owned());
-
-            break;
-        }
-    }
-
-    ctx.set_fonts(fonts);
-}
-
 /// Transient status message linger duration (5 seconds).
 pub const STATUS_MESSAGE_DURATION: std::time::Duration = std::time::Duration::from_secs(5);
 
@@ -115,7 +70,7 @@ fn close_panel_button(ui: &mut egui::Ui) -> egui::Response {
 
 impl VcdPlayerApp {
     pub fn new(cc: &eframe::CreationContext<'_>, initial_disc: Option<PathBuf>) -> Self {
-        setup_custom_fonts(&cc.egui_ctx);
+        super::fonts::setup(&cc.egui_ctx);
 
         let i18n = crate::i18n::I18nManager::new();
         let mut kernel = VcdKernel::new();

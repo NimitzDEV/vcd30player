@@ -7,6 +7,12 @@
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-27
+
+### 修复
+- 播放器现在会从系统已安装的字体中选择支持简体中文的字体，解决字体安装位置不同导致的中文缺字问题。支持文泉驿微米黑等字体，并能从字体集合中选择合适的字形。
+- 界面只加载一个额外的系统字体。播放时间码和屏幕提示保留等宽排版，遇到中文时再使用备用字体。
+
 ## [0.7.0] - 2026-09-23
 
 ### 新增
@@ -239,7 +245,8 @@
   - 测试用例覆盖格式解析、脚本虚拟机、音频与视频播放。
   - 配置 GitHub Actions 工作流，支持 Windows 与 Ubuntu 自动化测试。
 
-[Unreleased]: https://github.com/NimitzDEV/vcd30player/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/NimitzDEV/vcd30player/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/NimitzDEV/vcd30player/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/NimitzDEV/vcd30player/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/NimitzDEV/vcd30player/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/NimitzDEV/vcd30player/compare/v0.5.0...v0.5.1

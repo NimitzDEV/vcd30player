@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-27
+
+### Fixed
+- The player now finds installed fonts with Simplified Chinese glyphs even when their file locations vary. It supports WenQuanYi Micro Hei and selects the appropriate face from font collections.
+- The interface loads at most one extra system font. Timecodes and on-screen messages keep their monospace layout and use the new font for missing glyphs.
+
 ## [0.7.0] - 2026-09-23
 
 ### Added
@@ -239,7 +245,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Test suite covering unit and integration tests across format parsing, VM execution, audio mixing, and video playback.
   - GitHub Actions CI workflow supporting automated check, test, and clippy runs on Windows and Ubuntu.
 
-[Unreleased]: https://github.com/NimitzDEV/vcd30player/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/NimitzDEV/vcd30player/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/NimitzDEV/vcd30player/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/NimitzDEV/vcd30player/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/NimitzDEV/vcd30player/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/NimitzDEV/vcd30player/compare/v0.5.0...v0.5.1
